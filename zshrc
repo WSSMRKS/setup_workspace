@@ -121,3 +121,7 @@ fi
 
 # --- zsh-autosuggestions keybindings ---
 bindkey '^ ' autosuggest-accept  # Ctrl+Space to accept autosuggestion
+
+# restic: P14s backup repo on Hetzner Storage Box
+export RESTIC_REPOSITORY="sftp:storagebox:restic-p14s"
+export RESTIC_PASSWORD_FILE="$HOME/.restic/password"
