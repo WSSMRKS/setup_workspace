@@ -125,3 +125,4 @@ bindkey '^ ' autosuggest-accept  # Ctrl+Space to accept autosuggestion
 # restic: P14s backup repo on Hetzner Storage Box
 export RESTIC_REPOSITORY="sftp:storagebox:restic-p14s"
 export RESTIC_PASSWORD_FILE="$HOME/.restic/password"
+alias cgit='git --git-dir=/home/wssmrks/.concierge-claude.git --work-tree=/home/wssmrks/Vault/Claude_Shared/.claude'

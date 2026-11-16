@@ -22,6 +22,15 @@ set signcolumn=yes
 set cursorline
 set mouse=a
 set clipboard=unnamedplus
+if exists('$SSH_TTY')
+lua << EOF
+local osc = require('vim.ui.clipboard.osc52')
+local function paste() return { vim.fn.split(vim.fn.getreg(''), '\n'), vim.fn.getregtype('') } end
+vim.g.clipboard = { name = 'OSC 52',
+  copy  = { ['+'] = osc.copy('+'), ['*'] = osc.copy('*') },
+  paste = { ['+'] = paste,         ['*'] = paste } }
+EOF
+endif
 set splitbelow splitright
 set hidden
 set noswapfile nobackup nowritebackup
