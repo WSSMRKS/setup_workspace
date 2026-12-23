@@ -95,6 +95,19 @@ if (Get-Command pwsh -ErrorAction SilentlyContinue) {
 }
 Install-Config "$Win\terminal-fragment.json" "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\setup_workspace\setup_workspace.json" -AlwaysCopy
 
+# Ctrl+Alt+T opens Windows Terminal, like on Ubuntu (hotkeys only work for Start Menu/Desktop shortcuts)
+$wt  = "$env:LOCALAPPDATA\Microsoft\WindowsApps\wt.exe"
+$lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Terminal (Ctrl+Alt+T).lnk"
+if (-not (Test-Path $wt)) { Write-Warning 'wt.exe not found: install Windows Terminal, then re-run for the Ctrl+Alt+T shortcut' }
+else {
+    $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+    if ($sc.TargetPath -eq $wt -and $sc.Hotkey -eq 'Alt+Ctrl+T') { "   ok        $lnk" }
+    else {
+        $sc.TargetPath = $wt; $sc.Hotkey = 'CTRL+ALT+T'; $sc.Description = 'Windows Terminal (setup_workspace)'
+        $sc.Save(); "   create    $lnk"
+    }
+}
+
 # Git Bash reads ~/.bash_profile for login shells; make it load ~/.bashrc
 $bp = "$HOME\.bash_profile"
 if (-not (Test-Path $bp)) {

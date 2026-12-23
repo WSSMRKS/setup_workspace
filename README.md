@@ -66,6 +66,7 @@ What it does:
 - winget: Neovim, Starship, ripgrep, fzf, fd, zoxide, Node.js LTS (for coc.nvim), glow, JetBrainsMono Nerd Font. Some installers show a UAC prompt.
 - Configs: `init.vim` → `%LOCALAPPDATA%\nvim\init.vim`, `starship.toml` → `~\.config\starship.toml`, `windows/bashrc` → `~\.bashrc`, `windows/powershell_profile.ps1` → `$PROFILE`. Existing files are moved to `*.bak-<timestamp>`.
 - Windows Terminal: a [fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions) adds the Catppuccin Mocha scheme and sets it plus the Nerd Font on Git Bash, Windows PowerShell and cmd. `settings.json` stays untouched.
+- `Ctrl+Alt+T` opens Windows Terminal (like on Ubuntu): a Start Menu shortcut `Terminal (Ctrl+Alt+T)` with that hotkey. If it doesn't react at once, sign out and back in.
 - vim-plug + en/de spell files into `%LOCALAPPDATA%\nvim-data\site`, then `:PlugInstall`. Catppuccin theme for glow into `~\.config\glow\` (same as Linux).
 
 **Symlinks or copies:** with Developer Mode on (Settings → System → For developers) or in an admin shell, configs are symlinked like on Linux, so edits in the repo are live. Otherwise they are copied: re-run `install.ps1 -SkipPackages` after `git pull`.
@@ -83,7 +84,7 @@ Not on Windows: zsh, Oh My Zsh plugins, tmux (use Windows Terminal tabs/panes: `
 | `install.sh` | System packages (tmux, neovim, zsh, git, btop, clipboard tools `wl-clipboard` + `xclip`), Oh My Zsh plugins, Starship, TPM, theme files, nvim + tmux plugins | Yes |
 | `install_server.sh` | Lean headless-server setup: apt packages, TPM + tmux plugins, symlinks (uses `init.server.vim`) | Yes |
 | `install_nosudo.sh` | User-level tools (neovim, ripgrep, fd, fzf, glow, zoxide, nvm + Node.js v24), symlinks dotfiles, spell files, vim-plug, nvim + tmux plugins | No |
-| `windows/install.ps1` | Windows: winget packages, configs (symlink or copy), Windows Terminal fragment, vim-plug, spell files, nvim plugins | No |
+| `windows/install.ps1` | Windows: winget packages, configs (symlink or copy), Windows Terminal fragment, Ctrl+Alt+T shortcut, vim-plug, spell files, nvim plugins | No |
 
 **Note:** If you don't have sudo, make sure `tmux`, `vim`, `zsh`, and `git` are already installed on your system before running `install_nosudo.sh`. Ask your admin if they're not available. For the system clipboard you'll also need `wl-clipboard` (Wayland) or `xclip` (X11) — the script warns if both are missing.
 
