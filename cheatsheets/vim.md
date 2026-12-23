@@ -110,6 +110,32 @@ Requires coc.nvim plugin and language servers installed. For C/C++, install with
 | `<leader>co` | Open diagnostics list |
 | `<leader>cc` | Close diagnostics list |
 
+### Autocompletion popup
+
+While typing in insert mode, coc.nvim opens a **completion menu** (autocompletion, "pum" = popup menu; IntelliSense in VS Code) with suggestions. Ignore it and keep typing, or pick an entry:
+
+| Key | What it does |
+|-----|-------------|
+| keep typing | List narrows down, ignore it if you don't need it |
+| `Ctrl-n` / `Ctrl-p` (or `↓` / `↑`) | Next / previous entry |
+| `Ctrl-y` | Accept the selected entry ("yes") |
+| `Ctrl-e` | Close the menu ("end") |
+
+Example: type `th`, `Ctrl-n` until `this` is highlighted, `Ctrl-y`.
+
+The tag on the right says where a suggestion comes from:
+
+| Tag | Source |
+|-----|--------|
+| `[A]` | *around*: words in the current file |
+| `[B]` | *buffer*: words in other open files |
+| `[F]` | *file*: paths, after typing e.g. `./` |
+| `[LS]` | *language server*: functions, variables, struct fields with types (e.g. after `ptr->` in C with `coc-clangd`) |
+
+In prose (Markdown, notes) it mostly offers words you already typed; in code with a language server it's the useful part.
+
+`Tab` / `Enter` are **not** mapped to the menu (coc's default): `Tab` inserts a tab, `Enter` a new line. To use them VS Code-style, add the `Tab`/`Enter` mappings from the coc.nvim README to `init.vim`. To stop the menu from opening by itself, set `"suggest.autoTrigger": "none"` in `:CocConfig`.
+
 ## Example: C function lookup
 
 ```c

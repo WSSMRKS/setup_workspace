@@ -45,3 +45,18 @@ All three install scripts install plugins automatically: `nvim --headless +PlugI
 ## Installation
 
 See `README.md` for setup instructions. Key point: `install.sh` symlinks these files into `~/.config/` and `~`, so edits here are live immediately.
+
+## Windows (`windows/`)
+
+`windows/install.ps1` is the Windows counterpart of `install_nosudo.sh`: winget packages, configs, Windows Terminal fragment, vim-plug, spell files, `:PlugInstall`. No zsh/tmux on Windows; Git Bash (`windows/bashrc`) and PowerShell (`windows/powershell_profile.ps1`) mirror `zshrc` where it makes sense.
+
+- **Shared files:** `init.vim` and `starship.toml` are used unchanged on Windows. Keep them cross-platform: no shell pipes or `/dev/null` in `system()` calls (nvim on Windows runs them through cmd.exe). Use the list form, e.g. `systemlist(['git', ...])`, as `GitBranch()` does.
+- **nvim paths on Windows:** config `%LOCALAPPDATA%\nvim\init.vim`, data (`stdpath('data')`) `%LOCALAPPDATA%\nvim-data`. vim-plug goes into `nvim-data\site\autoload`, spell files into `nvim-data\site\spell`. The `~/.local/share/nvim/...` paths in `init.vim` (plugged, undodir) work as-is on Windows (`~` = `%USERPROFILE%`).
+- **Encoding:** `install.ps1` and `powershell_profile.ps1` must stay ASCII-only (Windows PowerShell 5.1 reads BOM-less files as ANSI). Write files with Git Bash heredocs or the editor tool, never PowerShell `echo >`/`Out-File` (UTF-16). `.gitattributes` forces LF so a clone with `core.autocrlf=true` can't break `bashrc`.
+- **Symlink vs copy:** symlinks need Developer Mode or admin; otherwise `install.ps1` copies and edits in the repo are not live until it's re-run.
+- **Windows Terminal:** themed via a JSON fragment (`%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\setup_workspace\`), always copied, never touching `settings.json`. The `updates` GUIDs are Windows Terminal's fixed GUIDs for Git Bash, Windows PowerShell and cmd.
+- **PowerShell aliases:** `gc`, `gp`, `gl` are built-in aliases (Get-Content, Get-ItemProperty, Get-Location); the profile removes them so the git shortcuts match `zshrc`.
+
+### Autocompletion popup (coc.nvim)
+
+The popup while typing is coc.nvim's default completion menu; `init.vim` has no completion mappings and no `coc-settings.json` exists. Keys: `Ctrl-n`/`Ctrl-p` select, `Ctrl-y` accept, `Ctrl-e` close; `Tab`/`Enter` are deliberately not mapped (user's choice for now, documented in `cheatsheets/vim.md`). Commit `2ec92ed` ("removed autocomplete from vim") only set `formatoptions-=ro` (no comment-leader repeat); it did not touch completion.

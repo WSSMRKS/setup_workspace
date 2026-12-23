@@ -51,6 +51,29 @@ Short version:
 
 The install scripts install the nvim plugins (`:PlugInstall`) and tmux plugins (TPM) automatically — no manual step needed.
 
+## Windows
+
+Same look and keymaps on Windows, without zsh/tmux (no native Windows builds): **Git Bash + PowerShell + Starship + Neovim (same `init.vim`, with coc.nvim) + fzf/ripgrep/fd/zoxide** in Windows Terminal with Catppuccin Mocha.
+
+Needs Git for Windows (`winget install Git.Git`). Then, in PowerShell:
+
+```powershell
+git clone git@github.com:WSSMRKS/setup_workspace.git $HOME\Repo\setup_workspace
+powershell -ExecutionPolicy Bypass -File $HOME\Repo\setup_workspace\windows\install.ps1
+```
+
+What it does:
+- winget: Neovim, Starship, ripgrep, fzf, fd, zoxide, Node.js LTS (for coc.nvim), glow, JetBrainsMono Nerd Font. Some installers show a UAC prompt.
+- Configs: `init.vim` → `%LOCALAPPDATA%\nvim\init.vim`, `starship.toml` → `~\.config\starship.toml`, `windows/bashrc` → `~\.bashrc`, `windows/powershell_profile.ps1` → `$PROFILE`. Existing files are moved to `*.bak-<timestamp>`.
+- Windows Terminal: a [fragment](https://learn.microsoft.com/windows/terminal/json-fragment-extensions) adds the Catppuccin Mocha scheme and sets it plus the Nerd Font on Git Bash, Windows PowerShell and cmd. `settings.json` stays untouched.
+- vim-plug + en/de spell files into `%LOCALAPPDATA%\nvim-data\site`, then `:PlugInstall`. Catppuccin theme for glow into `~\.config\glow\` (same as Linux).
+
+**Symlinks or copies:** with Developer Mode on (Settings → System → For developers) or in an admin shell, configs are symlinked like on Linux, so edits in the repo are live. Otherwise they are copied: re-run `install.ps1 -SkipPackages` after `git pull`.
+
+Then: reopen Windows Terminal, and in nvim run `:CocInstall coc-clangd` if you need C/C++.
+
+Not on Windows: zsh, Oh My Zsh plugins, tmux (use Windows Terminal tabs/panes: `Alt+Shift+-` / `Alt+Shift++`), btop.
+
 ## What's included
 
 ### Install scripts
@@ -60,6 +83,7 @@ The install scripts install the nvim plugins (`:PlugInstall`) and tmux plugins (
 | `install.sh` | System packages (tmux, neovim, zsh, git, btop, clipboard tools `wl-clipboard` + `xclip`), Oh My Zsh plugins, Starship, TPM, theme files, nvim + tmux plugins | Yes |
 | `install_server.sh` | Lean headless-server setup: apt packages, TPM + tmux plugins, symlinks (uses `init.server.vim`) | Yes |
 | `install_nosudo.sh` | User-level tools (neovim, ripgrep, fd, fzf, glow, zoxide, nvm + Node.js v24), symlinks dotfiles, spell files, vim-plug, nvim + tmux plugins | No |
+| `windows/install.ps1` | Windows: winget packages, configs (symlink or copy), Windows Terminal fragment, vim-plug, spell files, nvim plugins | No |
 
 **Note:** If you don't have sudo, make sure `tmux`, `vim`, `zsh`, and `git` are already installed on your system before running `install_nosudo.sh`. Ask your admin if they're not available. For the system clipboard you'll also need `wl-clipboard` (Wayland) or `xclip` (X11) — the script warns if both are missing.
 
@@ -76,6 +100,9 @@ The install scripts install the nvim plugins (`:PlugInstall`) and tmux plugins (
 | `init.vim` | vim-plug (Catppuccin Mocha + coc.nvim), LSP navigation (`gd`, `K`, `gf`), sane defaults, spell check |
 | `CHEATSHEET.md` | Key bindings and aliases reference — view with `glow -p CHEATSHEET.md` |
 | `cheatsheets/` | Individual cheatsheets for tmux, vim, zsh, and tools (vim.md includes LSP shortcuts) |
+| `windows/bashrc` | Git Bash counterpart of `zshrc`: same env, fzf, aliases, Starship, zoxide |
+| `windows/powershell_profile.ps1` | PowerShell counterpart: Starship, zoxide, fzf, git aliases (replaces built-in `gc`, `gp`, `gl`) |
+| `windows/terminal-fragment.json` | Windows Terminal: Catppuccin Mocha scheme + Nerd Font for Git Bash, PowerShell and cmd |
 
 ## Neovim Language Server (LSP) Setup
 
@@ -95,6 +122,7 @@ Neovim includes **coc.nvim** with LSP support for code navigation and diagnostic
 - `gf` → Find references
 - `<leader>o` → Show functions/symbols outline
 - `<leader>cn` / `<leader>cp` → Next/previous error
+- Autocompletion popup while typing → `Ctrl-n`/`Ctrl-p` select, `Ctrl-y` accept, `Ctrl-e` close
 
 See `cheatsheets/vim.md` for full LSP shortcuts.
 
@@ -146,6 +174,8 @@ All tools use **Catppuccin Mocha** for a unified color scheme.
 | `K` | Show function signature / hover docs |
 | `<leader>o` | Show outline |
 | `<leader>cn/cp` | Next/prev diagnostic |
+| `C-n` / `C-p` | Autocompletion popup: next / prev entry |
+| `C-y` / `C-e` | Autocompletion popup: accept / close |
 
 ## Troubleshooting
 
@@ -160,6 +190,8 @@ All tools use **Catppuccin Mocha** for a unified color scheme.
 ## Machine-specific overrides
 
 Create `~/.zshrc.local` for anything that shouldn't be committed (API keys, machine-specific paths, etc). It's sourced automatically.
+
+On Windows: `~/.bashrc.local` (Git Bash) and `profile.local.ps1` next to `$PROFILE` (PowerShell).
 
 ## Updating
 

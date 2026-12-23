@@ -1,0 +1,93 @@
+# setup_workspace: Git Bash on Windows (counterpart to ../zshrc)
+# Installed to ~/.bashrc by windows/install.ps1.
+# Machine-specific settings go into ~/.bashrc.local (not in this repo).
+
+# --- Environment ---
+export EDITOR="nvim"
+export VISUAL="nvim"
+export LANG="en_US.UTF-8"
+
+# --- Path ---
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+# --- fzf (same as zshrc) ---
+export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+export FZF_DEFAULT_OPTS='
+  --height 40%
+  --layout=reverse
+  --border
+  --info=inline
+  --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8
+  --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc
+  --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8
+'
+
+# --- History ---
+HISTSIZE=50000
+HISTFILESIZE=50000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+
+# --- General aliases ---
+alias ll="ls -lah --color=auto"
+alias la="ls -A --color=auto"
+alias ..="cd .."
+alias ...="cd ../.."
+alias cls="clear"
+
+# --- Git aliases ---
+alias gs="git status"
+alias gd="git diff"
+alias gds="git diff --staged"
+alias gl="git log --oneline --graph -20"
+alias ga="git add"
+alias gc="git commit"
+alias gp="git push"
+alias gpl="git pull"
+alias gco="git checkout"
+alias gb="git branch"
+alias gst="git stash"
+
+# --- Docker ---
+alias dc="docker compose"
+alias dcu="docker compose up -d"
+alias dcd="docker compose down"
+alias dcl="docker compose logs -f"
+alias dps="docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'"
+
+# --- Quick edit ---
+alias ebash="$EDITOR ~/.bashrc"
+alias vim="nvim"
+alias evim="$EDITOR \"\$LOCALAPPDATA/nvim/init.vim\""
+alias reload="source ~/.bashrc"
+
+# --- Functions ---
+
+# mkdir + cd in one
+mkcd() { mkdir -p "$1" && cd "$1"; }
+
+# find Windows process by name (Git Bash ps only shows MSYS processes)
+psg() { tasklist | grep -i "$1"; }
+
+# quick HTTP server
+serve() { python -m http.server "${1:-8000}"; }
+
+# --- fzf keybindings (Ctrl-R history, Ctrl-T files, Alt-C dirs) ---
+if command -v fzf &>/dev/null; then
+  eval "$(fzf --bash)"
+fi
+
+# --- Starship prompt ---
+if command -v starship &>/dev/null; then
+  eval "$(starship init bash)"
+fi
+
+# --- Local overrides (machine-specific, not committed) ---
+[[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
+
+# --- zoxide (replaces cd with frecency matching) - MUST be at end ---
+if command -v zoxide &>/dev/null; then
+  eval "$(zoxide init bash --cmd cd)"
+fi

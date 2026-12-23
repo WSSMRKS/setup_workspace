@@ -137,8 +137,9 @@ nnoremap <leader>e :Lexplore<CR>
 set laststatus=2
 
 function! GitBranch()
-  let l:branch = system("git -C " . expand('%:p:h') . " rev-parse --abbrev-ref HEAD 2>/dev/null | tr -d '\n'")
-  return strlen(l:branch) ? '  ' . l:branch . ' ' : ''
+  " List form runs git without a shell: works with cmd.exe on Windows and paths with spaces
+  let l:out = systemlist(['git', '-C', expand('%:p:h'), 'rev-parse', '--abbrev-ref', 'HEAD'])
+  return (v:shell_error == 0 && len(l:out)) ? '  ' . l:out[0] . ' ' : ''
 endfunction
 
 set statusline=
